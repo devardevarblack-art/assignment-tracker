@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/assignment-tracker/static/css/main.6072779e.css",
+    "main.js": "/assignment-tracker/static/js/main.48598720.js",
+    "index.html": "/assignment-tracker/index.html",
+    "main.6072779e.css.map": "/assignment-tracker/static/css/main.6072779e.css.map",
+    "main.48598720.js.map": "/assignment-tracker/static/js/main.48598720.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6072779e.css",
+    "static/js/main.48598720.js"
+  ]
+}
