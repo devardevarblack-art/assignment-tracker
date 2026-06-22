@@ -1,0 +1,88 @@
+.dashboard { display: flex; flex-direction: column; gap: 28px; }
+
+.dash-header { margin-bottom: 4px; }
+.dash-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; }
+.dash-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* STAT GRID */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-total { border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.06); }
+.stat-icon { font-size: 28px; }
+.stat-info { flex: 1; }
+.stat-value { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; line-height: 1; }
+.stat-label { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Ring */
+.stat-ring { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
+.stat-ring svg { width: 48px; height: 48px; }
+.stat-ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--accent2); }
+
+/* Bar */
+.stat-bar-wrap { width: 8px; height: 60px; }
+.stat-bar { border-radius: 4px; overflow: hidden; display: flex; flex-direction: column-reverse; }
+.stat-bar-fill { border-radius: 4px; transition: height 0.5s ease; }
+
+/* DASH GRID */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.card-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+
+/* SUBJECT LIST */
+.subject-list { display: flex; flex-direction: column; gap: 14px; }
+.subject-row { display: flex; align-items: center; gap: 12px; }
+.subject-name { font-size: 13px; width: 130px; flex-shrink: 0; color: var(--text); }
+.subject-progress { flex: 1; }
+.progress-track { height: 6px; border-radius: 3px; background: var(--surface2); display: flex; overflow: hidden; }
+.progress-fill { height: 100%; transition: width 0.5s ease; }
+.progress-fill.green { background: #22c55e; }
+.progress-fill.yellow { background: #f59e0b; }
+.progress-fill.red { background: #ef4444; }
+.subject-badges { display: flex; gap: 4px; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+.badge.green { background: rgba(34,197,94,0.15); color: #22c55e; }
+.badge.yellow { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.badge.red { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+/* RECENT LIST */
+.recent-list { display: flex; flex-direction: column; gap: 12px; }
+.recent-item { display: flex; align-items: center; gap: 12px; }
+.recent-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.recent-info { flex: 1; min-width: 0; }
+.recent-title { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.recent-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+
+/* LEGEND */
+.legend { display: flex; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.legend-dot.green { background: #22c55e; }
+.legend-dot.yellow { background: #f59e0b; }
+.legend-dot.red { background: #ef4444; }
+
+.empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 20px 0; }
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}

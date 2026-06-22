@@ -1,0 +1,101 @@
+.list-wrap { display: flex; flex-direction: column; gap: 20px; }
+
+.list-toolbar {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px; flex: 1; min-width: 200px;
+  transition: border-color 0.2s;
+}
+.search-wrap:focus-within { border-color: var(--accent); }
+.search-icon { font-size: 14px; }
+.search-input { background: none; border: none; color: var(--text); font-size: 14px; flex: 1; }
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { outline: none; }
+
+.toolbar-right { display: flex; gap: 12px; align-items: center; }
+
+.filter-tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px; }
+.filter-tab {
+  padding: 5px 14px; border-radius: 6px; font-size: 13px; font-weight: 500;
+  color: var(--muted); background: transparent; transition: all 0.2s;
+}
+.filter-tab:hover { color: var(--text); }
+.filter-tab.active { background: var(--surface2); color: var(--text); }
+.filter-tab.tab-submitted.active { color: #22c55e; background: rgba(34,197,94,0.12); }
+.filter-tab.tab-pending.active { color: #f59e0b; background: rgba(245,158,11,0.12); }
+.filter-tab.tab-late.active { color: #ef4444; background: rgba(239,68,68,0.12); }
+
+.sort-select {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: 13px;
+}
+.sort-select:focus { outline: none; border-color: var(--accent); }
+
+.list-count { font-size: 13px; color: var(--muted); }
+
+/* GRID */
+.assignment-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;
+}
+
+.assignment-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+}
+.assignment-card:hover { transform: translateY(-2px); border-color: rgba(108,99,255,0.3); }
+.card-accent { width: 4px; flex-shrink: 0; }
+.card-content { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-subject {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 99px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.card-status { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+
+.card-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+.card-due { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.due-icon { font-size: 13px; }
+.due-date { display: flex; align-items: center; gap: 6px; }
+.due-date.overdue { color: #ef4444; }
+.overdue-tag {
+  background: rgba(239,68,68,0.15); color: #ef4444;
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+
+.card-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.status-select {
+  flex: 1; background: var(--surface2); border: 1px solid;
+  border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+}
+.status-select:focus { outline: none; }
+.card-btns { display: flex; gap: 4px; }
+.card-btn {
+  width: 30px; height: 30px; border-radius: 6px; font-size: 14px;
+  background: var(--surface2); display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.card-btn:hover { transform: scale(1.1); }
+.card-btn.delete:hover { background: rgba(239,68,68,0.15); }
+.card-btn.edit:hover { background: rgba(108,99,255,0.15); }
+
+/* EMPTY */
+.list-empty {
+  text-align: center; padding: 60px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.empty-icon { font-size: 48px; }
+.list-empty p { font-size: 16px; font-weight: 600; }
+.list-empty span { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .filter-tabs { display: none; }
+  .assignment-grid { grid-template-columns: 1fr; }
+}

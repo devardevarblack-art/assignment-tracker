@@ -1,0 +1,77 @@
+.app { min-height: 100vh; background: var(--bg); }
+
+/* HEADER */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; gap: 24px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 24px; }
+.logo-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px; font-weight: 700;
+  background: linear-gradient(135deg, #6c63ff, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo-sub { font-size: 11px; color: var(--muted); }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav-btn {
+  padding: 6px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 500;
+  color: var(--muted); background: transparent;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text); background: var(--surface2); }
+.nav-btn.active { color: var(--accent2); background: rgba(108,99,255,0.15); }
+.btn-add {
+  padding: 8px 18px; border-radius: 8px;
+  background: var(--accent); color: #fff;
+  font-size: 14px; font-weight: 600;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-add:hover { background: #5a52e0; transform: translateY(-1px); }
+
+/* LOADING */
+.loading-screen {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  color: var(--muted); font-size: 14px;
+}
+.spinner {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 3px solid var(--surface2); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ERROR BANNER */
+.api-error {
+  background: rgba(239,68,68,0.1); border-bottom: 1px solid rgba(239,68,68,0.3);
+  color: #ef4444; font-size: 13px; padding: 10px 24px;
+  display: flex; align-items: center; gap: 12px; justify-content: center;
+}
+.api-error button {
+  background: #ef4444; color: #fff; padding: 4px 12px;
+  border-radius: 6px; font-size: 12px; font-weight: 600;
+}
+
+/* MAIN */
+.main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+/* ASSIGNMENTS PAGE */
+.assignments-page { display: flex; flex-direction: column; gap: 24px; }
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 16px; gap: 12px; }
+  .logo-sub { display: none; }
+  .main { padding: 20px 16px; }
+}
